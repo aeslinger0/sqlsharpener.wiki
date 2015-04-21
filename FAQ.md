@@ -21,3 +21,9 @@
 
 ## What do functions return when there are no select statements?
 * The number of records affected.
+
+## Can I extend the generated class with my own functionality?
+* Yes. The class and interface are generated as partials. Also, there are partial methods at the beginning and end of each function. For example, if your stored procedure name is "TaskGet", the following partial methods will be generated:
+    * OnTaskGetBegin();
+    * OnTaskGetEnd(result);
+* Implement these partial methods in your partial class to be notified when the function call begins and ends. Notice that the result gets passed to the "end" function before being returned back to the caller. This allows you to do some cool things such as audit logging. Google "partial methods" for more info on how to implement these.
