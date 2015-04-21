@@ -18,3 +18,6 @@
 ## What conditions cause a DTO to be generated?
 * When there are multiple select statements, DTOs will be generated for all results.
 * When there are multiple columns in a select statement.
+
+## What do functions return when there are no select statements?
+* The number of records affected.
