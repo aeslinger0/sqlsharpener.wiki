@@ -93,4 +93,4 @@ To use the classes in SqlSharpener directly in your T4 template, add a new T4 te
 
 	<# } #>
 
-A working example of this code can be found in the [examples folder](https://github.com/aeslinger0/sqlsharpener/tree/master/examples/SimpleExample) of this project. To learn more about the model that the SqlSharpener MetaBuilder creates, see the [API Reference](API).
+A working example of this code can be found in the [examples folder](https://github.com/aeslinger0/sqlsharpener/tree/master/examples/SimpleExample) of this project. To learn more about the model that the SqlSharpener MetaBuilder creates, see the [API Reference](API-Reference).
