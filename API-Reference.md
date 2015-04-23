@@ -1,5 +1,15 @@
 #API Reference
 
+Here's a quick summary of what the object hierarchy looks like: 
+* MetaBuilder
+  * Tables
+    * Columns
+  * Procedures
+    * Parameters
+    * Selects
+      * SelectColumns
+
+
 # SqlSharpener.Model.Column
 
  Represents a column in a table. 
@@ -7,7 +17,7 @@
 |Property | Description |
 |-----|------|
 |Name|Gets the name. |
-|DataTypes|Gets the data types. R |
+|DataTypes|Gets the data types. |
 |IsIdentity|Gets or sets a value indicating whether this instance is an identity column. Returns: `true` if this instance is an identity column; otherwise, `false`. |
 |IsNullable|Gets or sets a value indicating whether this instance is nullable. Returns: `true` if this instance is nullable; otherwise, `false`. |
 |Precision|Gets or sets the precision. |
