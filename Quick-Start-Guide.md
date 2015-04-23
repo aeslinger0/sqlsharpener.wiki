@@ -1,0 +1,96 @@
+# Quick Start
+
+There are three main ways to use SqlSharpener:
+
+1. Create a T4 template that calls a template within SqlSharpener (easiest)
+2. Create a T4 template that instantiates a `SqlSharpener.MetaBuilder` class and then uses the meta data to output code.
+3. Create your own class library or console application that references SqlSharpener (coming soon)
+
+## Installation
+
+[Using NuGet](https://www.nuget.org/packages/SqlSharpener/), run the following command to install SqlSharpener from the Package Manager Console:
+
+    PM> Install-Package SqlSharpener
+    
+This will add SqlSharpener as a solution-level package. That means that the dll's do not get added to any of your projects.
+
+## Calling a SqlSharpener template from your T4 template
+
+To use a template in SqlSharpener, such as the `StoredProceduresTemplate`, add a new T4 template (*.tt) file to your project and set its content as follows:
+
+> **Tip**  
+> Ensure the version number in the dll path matches the version you are using.
+
+    <#@ template debug="false" hostspecific="true" language="C#" #>
+    <#@ assembly name="$(SolutionDir)\packages\SqlSharpener.1.0.2\tools\SqlSharpener.dll" #>
+    <#@ output extension=".cs" #>
+    <#@ import namespace="Microsoft.VisualStudio.TextTemplating" #>
+    <#@ import namespace="System.Collections.Generic" #>
+    <#@ import namespace="SqlSharpener" #>
+    <#
+    	// Specify paths to your *.sql files. Remember to include your tables as well! We need them to get the data types.
+    	var sqlPaths = new List<string>();
+    	sqlPaths.Add(Host.ResolvePath(@"..\SimpleExample.Database\dbo\Tables"));
+    	sqlPaths.Add(Host.ResolvePath(@"..\SimpleExample.Database\dbo\Stored Procedures"));
+    
+    	// Set parameters for the template.
+    	var session = new TextTemplatingSession();
+    	session["outputNamespace"] = "SimpleExample.DataLayer";
+    	session["connectionStringVariableName"] = "ConnectionString1";
+    	session["procedurePrefix"] = "usp_";
+    	session["sqlPaths"] = sqlPaths;
+    
+    	// Generate the code.
+    	var t = new SqlSharpener.StoredProceduresTemplate();
+        t.Session = session;
+    	t.Initialize();
+    	this.Write(t.TransformText());
+    #>
+
+A working example of this code can be found in the [examples folder](https://github.com/aeslinger0/sqlsharpener/tree/master/examples/SimpleExample) of this project. 
+As of the writing of this, there is only one template in SqlSharpener, but more will be added.
+
+## Using SqlSharpener classes in your T4 template
+
+To use the classes in SqlSharpener directly in your T4 template, add a new T4 template (*.tt) file to your project and set its content as follows:
+
+	<#@ template debug="false" hostspecific="true" language="C#" #>
+	<#@ assembly name="$(SolutionDir)\packages\SqlSharpener.1.0.6\tools\SqlSharpener.dll" #>
+	<#@ assembly name="System.Core" #>
+	<#@ import namespace="System.Linq" #>
+	<#@ import namespace="System.Text" #>
+	<#@ import namespace="System.Collections.Generic" #>
+	<#@ import namespace="SqlSharpener" #>
+	<#@ output extension=".txt" #>
+	<#
+		// Ensure the SqlSharpener version number above matches the version you installed!
+
+		// Create a new MetaBuilder
+		var meta = new MetaBuilder();
+
+		// Specify paths to your *.sql files. Remember to include your tables as well! We need them to get the data types.
+		meta.SqlPaths.Add(Host.ResolvePath(@"..\SimpleExample.Database\dbo\Tables"));
+		meta.SqlPaths.Add(Host.ResolvePath(@"..\SimpleExample.Database\dbo\Stored Procedures"));
+		meta.ProcedurePrefix = "usp_";
+	#>
+
+	TABLES:
+	<# foreach(var tbl in meta.Tables){ #>
+		<#=tbl.Name#>
+		<# foreach(var col in tbl.Columns){ #>
+		<#=col.Name#> (<#=col.DataTypes[TypeFormat.DotNetFrameworkType]#>)
+		<# } #>
+
+	<# } #>
+
+	STORED PROCEDURES:
+	<# foreach(var proc in meta.Procedures){ #>
+		<#=proc.Name#>
+			Parameters
+			<# foreach(var p in proc.Parameters){ #>
+			<#=p.Name#> (<#=p.DataTypes[TypeFormat.DotNetFrameworkType]#>)
+			<# } #>
+
+	<# } #>
+
+A working example of this code can be found in the [examples folder](https://github.com/aeslinger0/sqlsharpener/tree/master/examples/SimpleExample) of this project. To learn more about the model that the SqlSharpener MetaBuilder creates, see the [API Reference](API).
