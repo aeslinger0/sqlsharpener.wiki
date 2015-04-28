@@ -4,6 +4,8 @@ Here's a quick summary of what the object hierarchy looks like:
 * MetaBuilder
   * Tables
     * Columns
+  * Views
+    * Columns
   * Procedures
     * Parameters
     * Selects
@@ -32,6 +34,15 @@ Here's a quick summary of what the object hierarchy looks like:
 |Property | Description |
 |-----|------|
 |Name|Gets the name of the table.|
+|Columns|Gets the columns. |
+---
+# SqlSharpener.Model.View
+
+ Represents a view in the model. 
+
+|Property | Description |
+|-----|------|
+|Name|Gets the name of the view.|
 |Columns|Gets the columns. |
 
 ---
@@ -128,14 +139,14 @@ Returns:  The first data type dictionary that contains the specified TypeFormat 
 ---
 ##### LoadModel()
 
- Creates a new TSqlModel, loads all *.sql files specified in the SqlPaths property into the new model, and then parses the model. 
+ Creates a new TSqlModel, loads all *.sql files specified in the SqlPaths property into the new model, and then parses the model. This method is called automatically once the `Tables`, `Views`, or `Procedures` properties are iterated over if a LoadModel() overload has not already been called.
 
 [[System.InvalidOperationException|System.InvalidOperationException]]: No path to *.sql files exists in SqlPaths properties.
 
 ---
 ##### LoadModel(System.String[])
 
- Creates a new TSqlModel, loads each specified sql statement into the new model, and then parses the model 
+ Creates a new TSqlModel, loads each specified sql statement into the new model, and then parses the model. Useful for SqlSharpener's unit tests.
 
 |Name | Description |
 |-----|------|
@@ -260,4 +271,3 @@ Returns:  The generated SqlParameters
 |proc: |The procedure to get the generated execute statement for.|
 |indent: |The number of tabs to indent the generated code.|
 Returns:  The generated code. 
-
