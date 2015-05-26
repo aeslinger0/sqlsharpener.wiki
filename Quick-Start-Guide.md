@@ -51,7 +51,7 @@ As of the writing of this, there is only one template in SqlSharpener, but more 
 
 ## Using SqlSharpener classes in your T4 template
 
-To use the classes in SqlSharpener directly in your T4 template, add a new T4 template (*.tt) file to your project and set its content as follows:
+To use the classes in SqlSharpener directly in your T4 template so you can generate your own classes, such as **Entity Framework Code-First** Entities,  add a new T4 template (*.tt) file to your project and set its content as follows:
 
 	<#@ template debug="false" hostspecific="true" language="C#" #>
 	<#@ assembly name="$(SolutionDir)\packages\SqlSharpener.1.0.10\tools\SqlSharpener.dll" #>
