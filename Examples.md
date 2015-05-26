@@ -2,6 +2,9 @@
 
 A solution with these [simple examples](https://github.com/aeslinger0/sqlsharpener/tree/master/examples/SimpleExample) is included with the code for you to download.
 
+* [Creating Stored Procedure Wrappers](https://github.com/aeslinger0/sqlsharpener/wiki/Examples#creating-stored-procedure-wrappers)
+* [Creating Entity Framework Code-First Entities](https://github.com/aeslinger0/sqlsharpener/wiki/Examples#creating-entity-framework-code-first-entities)
+
 ## Creating Stored Procedure Wrappers
 
 Given a stored procedure that looks like this:
