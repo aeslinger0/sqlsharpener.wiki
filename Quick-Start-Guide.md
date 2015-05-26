@@ -22,7 +22,7 @@ To use a template in SqlSharpener, such as the `StoredProceduresTemplate`, add a
 > Ensure the version number in the dll path matches the version you are using.
 
     <#@ template debug="false" hostspecific="true" language="C#" #>
-    <#@ assembly name="$(SolutionDir)\packages\SqlSharpener.1.0.7\tools\SqlSharpener.dll" #>
+    <#@ assembly name="$(SolutionDir)\packages\SqlSharpener.1.0.10\tools\SqlSharpener.dll" #>
     <#@ output extension=".cs" #>
     <#@ import namespace="Microsoft.VisualStudio.TextTemplating" #>
     <#@ import namespace="System.Collections.Generic" #>
