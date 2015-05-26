@@ -54,13 +54,13 @@ As of the writing of this, there is only one template in SqlSharpener, but more 
 To use the classes in SqlSharpener directly in your T4 template, add a new T4 template (*.tt) file to your project and set its content as follows:
 
 	<#@ template debug="false" hostspecific="true" language="C#" #>
-	<#@ assembly name="$(SolutionDir)\packages\SqlSharpener.1.0.7\tools\SqlSharpener.dll" #>
+	<#@ assembly name="$(SolutionDir)\packages\SqlSharpener.1.0.10\tools\SqlSharpener.dll" #>
 	<#@ assembly name="System.Core" #>
 	<#@ import namespace="System.Linq" #>
 	<#@ import namespace="System.Text" #>
 	<#@ import namespace="System.Collections.Generic" #>
 	<#@ import namespace="SqlSharpener" #>
-	<#@ output extension=".txt" #>
+	<#@ output extension=".cs" #>
 	<#
 		// Ensure the SqlSharpener version number above matches the version you installed!
 
@@ -70,26 +70,46 @@ To use the classes in SqlSharpener directly in your T4 template, add a new T4 te
 		// Specify paths to your *.sql files. Remember to include your tables as well! We need them to get the data types.
 		meta.SqlPaths.Add(Host.ResolvePath(@"..\SimpleExample.Database\dbo\Tables"));
 		meta.SqlPaths.Add(Host.ResolvePath(@"..\SimpleExample.Database\dbo\Stored Procedures"));
-		meta.ProcedurePrefix = "usp_";
 	#>
+	using System;
+	using System.Collections.Generic;
+	using System.ComponentModel.DataAnnotations;
+	using System.ComponentModel.DataAnnotations.Schema;
+	using System.Data.Entity;
 
-	TABLES:
+	namespace SimpleExample.EntityFrameworkCodeFirst
+	{
+		public partial class TaskContext : DbContext
+		{
+			public TaskContext(): base()
+			{
+			}
 	<# foreach(var tbl in meta.Tables){ #>
-		<#=tbl.Name#>
-		<# foreach(var col in tbl.Columns){ #>
-		<#=col.Name#> (<#=col.DataTypes[TypeFormat.DotNetFrameworkType]#>)
-		<# } #>
-
+			public DbSet<<#=tbl.Name#>> <#=tbl.Name#> { get; set; }
 	<# } #>
+		}
 
-	STORED PROCEDURES:
-	<# foreach(var proc in meta.Procedures){ #>
-		<#=proc.Name#>
-			Parameters
-			<# foreach(var p in proc.Parameters){ #>
-			<#=p.Name#> (<#=p.DataTypes[TypeFormat.DotNetFrameworkType]#>)
-			<# } #>
+	<# foreach(var tbl in meta.Tables){ #>
 
+		[Table("<#=tbl.Name#>")]
+		public partial class <#=tbl.Name#>
+		{
+	<# foreach(var col in tbl.Columns){ #>
+
+	<# if(col.IsPrimaryKey) { WriteLine("		[Key]"); } #>
+	<# if(!col.IsNullable) { WriteLine("		[Required]"); } #>
+	<# if(col.Length > 0) { WriteLine("		[MaxLength({0})]", col.Length); } #>
+	<# if(col.IsIdentity) { WriteLine("		[DatabaseGenerated(DatabaseGeneratedOption.Identity)]"); } #>
+			public <#=col.DataTypes[TypeFormat.DotNetFrameworkType]#> <#=col.Name#> { get; set; }
+	<# foreach( var parent in col.ParentRelationships){ #>
+			[ForeignKey("<#=parent.Columns.First()#>")]
+			public virtual <#=parent.TableOrView#> <#=parent.TableOrView#> { get; set; }
 	<# } #>
+	<# foreach( var child in col.ChildRelationships){ #>
+			public virtual ICollection<<#=child.TableOrView#>> <#=child.TableOrView#> { get; set; }
+	<# }} #>
+		}
+	<# } #>
+	}
 
 A working example of this code can be found in the [examples folder](https://github.com/aeslinger0/sqlsharpener/tree/master/examples/SimpleExample) of this project. To learn more about the model that the SqlSharpener MetaBuilder creates, see the [API Reference](API-Reference).
