@@ -3,14 +3,43 @@
 Here's a quick summary of what the object hierarchy looks like: 
 * MetaBuilder
   * Tables
+    * Name
     * Columns
+      * DataTypes
+      * IsIdentity
+      * IsNullable
+      * Precision
+      * Scale
+      * Length
+      * IsPrimaryKey
+      * IsForeignKey
+      * ParentRelationships
+      * ChildRelationships 
   * Views
+    * Name
     * Columns
+      * DataTypes
+      * IsIdentity
+      * IsNullable
+      * Precision
+      * Scale
+      * Length
+      * IsPrimaryKey
+      * IsForeignKey
+      * ParentRelationships
+      * ChildRelationships 
   * Procedures
+    * Name
     * Parameters
+      * Name
+      * DataTypes (ignore if parameter is a table-valued parameter)
+      * IsTableValue
+      * TableValue (`Table` object if parameter is a table-valued parameter)
     * Selects
       * SelectColumns
-
+        * Name
+        * DataTypes
+        * IsNullable
 
 
 # SqlSharpener
@@ -19,11 +48,12 @@ Here's a quick summary of what the object hierarchy looks like:
 ## DataTypeHelper
 
 Helps map a data type to similar datatypes in different environments.
+Created from this reference: https://msdn.microsoft.com/en-us/library/cc716729%28v=vs.110%29.aspx
 
 
 ### Constructor
 
-Prevents a default instance of the class from being created. Created from this reference: https://msdn.microsoft.com/en-us/library/cc716729%28v=vs.110%29.aspx
+Prevents a default instance of the class from being created. 
 
 
 ### GetMap(dataType)
@@ -715,4 +745,3 @@ The SqlDbTypeEnum type
 ### SqlServerDbType
 
 The SQL server database type
-
