@@ -1,19 +1,47 @@
 # Frequently asked questions
 
 ## How are return types of functions generated?
-* One select statement
-    * Multiple columns
-        * Without "TOP 1" clause
-            * Returns IEnumerable&lt;T&gt; where T is a generated DTO object.
-        * With "TOP 1" clause
-            * Returns a single instance of a generated DTO object.
-    * Single column
-        * Without "TOP 1" clause
-            * Returns IEnumerable&lt;T&gt; where T is a primitive matching the column data type.
-        * With "TOP 1" clause
-            * Returns a primitive that matches the column data type.
-* Multiple select statements
-    * Returns an object with properties named "Result", "Result2", "Result3", etc. All properties are IEnumerable&lt;T&gt; where T is a generated DTO.
+
+It depends on your SELECT statements in the stored procedure. Use the table below to see what your return type would be.
+
+<table>
+    <thead>
+        <tr>
+            <th>Number of SELECT statements</th>
+            <th>Number of columns</th>
+            <th>Number of rows</th>
+            <th>Return type</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan=4>One SELECT</td>
+            <td rowspan=2>One column</td>
+            <td>One row (uses TOP 1 clause)</td>
+            <td>Returns a primitive that matches the column data type.</td>
+        </tr>
+        <tr>
+            <td>Many rows</td>
+            <td>Returns IEnumerable&lt;T&gt; where T is a primitive matching the column data type.</td>
+        </tr>
+        <tr>
+            <td rowspan=2>Many columns</td>
+            <td>One row (uses TOP 1 clause)</td>
+            <td>Returns a single instance of a generated DTO object.</td>
+        </tr>
+        <tr>
+            <td>Many rows</td>
+            <td>Returns IEnumerable&lt;T&gt; where T is a generated DTO object.</td>
+        </tr>
+        <tr>
+            <td>Many SELECT's</td>
+            <td>Any</td>
+            <td>Any</td>
+            <td>Returns an object with properties named "Result", "Result2", "Result3", etc. All properties are IEnumerable&lt;T&gt; where T is a generated DTO.</td>
+        </tr>
+    </tbody>
+</table>
+
 
 ## Why does my `SELECT someFunction()` return type `Object`?
 * There are instances where a data type might not be able to be inferred by SqlSharpener and, therefore, defaults to type `Object`. I'm still working on this. The work-around for now is to wrap your code in a `CAST` or `CONVERT`. For example, `SELECT CAST(someFunction() as int)`.
